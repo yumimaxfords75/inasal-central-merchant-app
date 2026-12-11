@@ -1,0 +1,23 @@
+INASAL CENTRAL MERCHANT — ANDROID PHONE BUILD GUIDE
+
+This is a PWA source starter, not a native APK. It currently stores demo data locally. Do not use for live business data until Firebase Auth/Firestore and security rules are implemented and tested.
+
+PHONE-ONLY ROUTE TO APK:
+1. Extract this ZIP using Files by Google or your file manager.
+2. Create a GitHub account/sign in at github.com using Chrome. Create a public repository named inasal-central-merchant.
+3. Upload the CONTENTS of the inasal-central-merchant folder to the repository root (index.html, sw.js, manifest.webmanifest, icon files).
+4. In repository Settings > Pages, choose Deploy from a branch, branch main, folder /(root), Save. Wait for the Pages URL.
+5. Open https://www.pwabuilder.com in Chrome and enter the GitHub Pages URL. Run Start, fix any manifest/HTTPS warnings, then Package for Stores > Android.
+6. Download the generated Android package project ZIP. That is not yet an APK.
+7. To compile on a phone without a PC, use a cloud build environment such as GitHub Codespaces if available, upload the generated Android project to a repository, and run ./gradlew assembleDebug in its terminal. Download app/build/outputs/apk/debug/app-debug.apk from the build workspace.
+8. Install the APK on your Android device. Android may ask you to allow Chrome/Files to install unknown apps. Only install APKs you built or trust.
+
+IMPORTANT: A signed release APK requires a private signing key. Keep it private and backed up. Never upload passwords, keystores, service-account keys, or Firebase Admin credentials to a public repository.
+
+CURRENT APP LIMITATIONS:
+- Demo data is local to one browser/device (localStorage); no cloud sync yet.
+- Owner/staff screen is not secure authentication yet.
+- GrabFood/Foodpanda orders are entered manually.
+- Sales minus expenses is not full net profit.
+
+NEXT: Integrate Firebase Authentication, Firestore, strict security rules, role-based access, and test multi-device sync before real operations.
